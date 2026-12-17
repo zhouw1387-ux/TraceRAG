@@ -19,11 +19,13 @@ dependencies = [
     "numpy>=2.5.5",
     "pymongo>=4.20.3",
     "python-dotenv>=1.2.4",
+    "requests>=2.34.2",
 ]
-
-[project.scripts]
-tracerag = "tracerag:main"
 
 [build-system]
 requires = ["uv_build>=0.13.14,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "app"
+module-root = "backend"

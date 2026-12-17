@@ -1,0 +1,38 @@
+import os
+import re
+
+from dotenv import load_dotenv
+
+env_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.env"))
+load_dotenv(dotenv_path=env_path, override=True)
+
+class MineruConfig:
+    mineru_token = os.getenv("MINERU_TOKEN")
+
+class PdfToMdConfig:
+    max_attempt_time = 120
+    sleep_time = 2
+
+
+class MdImageConfig:
+    image_extensions = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp"}
+    len_of_context = 200
+    @classmethod
+    def get_pattern(cls,image_name):
+        pattern = re.compile(r"!\[.*?\]\(.*?" + re.escape(image_name) + r"\)")
+        return pattern
+
+class LLMConfig:
+    openai_api_key = os.getenv('OPENAI_API_KEY')
+    openai_api_base = os.getenv('OPENAI_API_BASE')
+    llm_default_model = os.getenv('LLM_DEFAULT_MODEL')
+    #从.env当中获取到的所有数据，默认都是字符串类型，需要强转的自己要手动转换
+    llm_default_temperature = float(os.getenv('LLM_DEFAULT_TEMPERATURE'))
+    vl_model = os.getenv('VL_MODEL')
+    item_model = os.getenv('ITEM_MODEL')
+class MinioConfig:
+    minio_endpoint = os.getenv('MINIO_ENDPOINT') # 服务端地址
+    minio_access_key = os.getenv('MINIO_ACCESS_KEY')
+    minio_secret_key = os.getenv('MINIO_SECRET_KEY')
+    minio_bucket_name = os.getenv('MINIO_BUCKET_NAME')
+    minio_img_dir = os.getenv('MINIO_IMG_DIR')
