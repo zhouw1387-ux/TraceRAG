@@ -20,6 +20,39 @@ dependencies = [
     "pymongo>=4.20.3",
     "python-dotenv>=1.2.4",
     "requests>=2.34.2",
+    # 版本区间与 cu134 索引里实际存在的 wheel 对齐：
+    # torch 2.16.0+cu134 / torchvision 0.29.2+cu134 / torchaudio 2.11.1+cu134
+    "torch>=2.16.0",
+    "torchvision>=0.29.2",
+    "torchaudio>=2.11.1",
+    "pymilvus[model]>=3.0.5",
+    "flagembedding>=1.4.2",
+]
+
+[[tool.uv.index]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[[tool.uv.index]]
+name = "pytorch-cu134"
+url = "https://download.pytorch.org/whl/cu134"
+explicit = true
+
+[tool.uv.sources]
+# Windows / Linux 固定从 PyTorch 官方 cu134 索引取 CUDA 版；
+# macOS 没有 CUDA wheel，回退到 PyPI 镜像的 CPU 版，避免 uv 全平台解析时报错。
+torch = [
+    { index = "pytorch-cu134", marker = "sys_platform != 'darwin'" },
+    { index = "tuna", marker = "sys_platform == 'darwin'" },
+]
+torchvision = [
+    { index = "pytorch-cu134", marker = "sys_platform != 'darwin'" },
+    { index = "tuna", marker = "sys_platform == 'darwin'" },
+]
+torchaudio = [
+    { index = "pytorch-cu134", marker = "sys_platform != 'darwin'" },
+    { index = "tuna", marker = "sys_platform == 'darwin'" },
 ]
 
 [build-system]

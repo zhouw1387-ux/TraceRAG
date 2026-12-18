@@ -13,7 +13,6 @@ class PdfToMdConfig:
     max_attempt_time = 120
     sleep_time = 2
 
-
 class MdImageConfig:
     image_extensions = {".jpg", ".jpeg", ".png", ".gif", ".bmp", ".webp"}
     len_of_context = 200
@@ -26,13 +25,19 @@ class LLMConfig:
     openai_api_key = os.getenv('OPENAI_API_KEY')
     openai_api_base = os.getenv('OPENAI_API_BASE')
     llm_default_model = os.getenv('LLM_DEFAULT_MODEL')
-    #从.env当中获取到的所有数据，默认都是字符串类型，需要强转的自己要手动转换
     llm_default_temperature = float(os.getenv('LLM_DEFAULT_TEMPERATURE'))
     vl_model = os.getenv('VL_MODEL')
     item_model = os.getenv('ITEM_MODEL')
+
 class MinioConfig:
     minio_endpoint = os.getenv('MINIO_ENDPOINT') # 服务端地址
     minio_access_key = os.getenv('MINIO_ACCESS_KEY')
     minio_secret_key = os.getenv('MINIO_SECRET_KEY')
     minio_bucket_name = os.getenv('MINIO_BUCKET_NAME')
     minio_img_dir = os.getenv('MINIO_IMG_DIR')
+
+class BGEM3Config:
+    bge_m3_path = os.getenv('BGE_M3_PATH')
+    bge_m3 = os.getenv('BGE_M3')
+    bge_device = os.getenv('BGE_DEVICE')
+    bge_fp16 = os.getenv('BGE_FP16') in ["True","true","1","on"]
