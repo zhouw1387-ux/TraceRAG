@@ -26,6 +26,9 @@ class NodeDocumentSplit(NodeBase):
         final_chunk_list = self.get_final_chunk_list(file_title,section_list)
         with open(r"D:\output\万用表RS-12的使用\split_chunks.json", "w", encoding="utf-8") as f:
             json.dump(final_chunk_list, f, ensure_ascii=False, indent=4)
+        return {
+            "chunks": final_chunk_list,
+        }
 
     def get_section_list(self, file_title: str, md_content: str):
         md_content = md_content.replace("\r\n", "\n").replace("\r", "\n")

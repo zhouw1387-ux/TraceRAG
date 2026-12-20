@@ -41,3 +41,14 @@ class BGEM3Config:
     bge_m3 = os.getenv('BGE_M3')
     bge_device = os.getenv('BGE_DEVICE')
     bge_fp16 = os.getenv('BGE_FP16') in ["True","true","1","on"]
+
+class MilvusConfig:
+    milvus_url = os.getenv("MILVUS_URL")
+    # 知识库切片集合名
+    chunks_collection = os.getenv("CHUNKS_COLLECTION")
+    # 商品名称集合名
+    item_name_collection =os.getenv("ITEM_NAME_COLLECTION")
+
+class RecognizeConfig:
+    chunk_num = 10
+    max_length = 10000
