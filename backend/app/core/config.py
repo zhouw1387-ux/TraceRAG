@@ -52,3 +52,7 @@ class MilvusConfig:
 class RecognizeConfig:
     chunk_num = 10
     max_length = 10000
+
+class MongoConfig:
+    mongo_url = os.getenv('MONGO_URL')
+    mongo_db_name = os.getenv('MONGO_DB_NAME')

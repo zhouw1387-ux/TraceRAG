@@ -5,8 +5,8 @@
 """
 from abc import abstractmethod, ABC
 
-from atguigu.query_process.state import QueryGraphState
-from atguigu.tool.logger import logger
+from app.core.logger import logger
+from app.processors.query_process.state import QueryGraphState
 
 
 class NodeBase(ABC):

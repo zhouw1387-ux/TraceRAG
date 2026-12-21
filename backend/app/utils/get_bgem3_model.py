@@ -1,3 +1,5 @@
+from typing import List
+
 from pymilvus.model.hybrid import BGEM3EmbeddingFunction
 
 from app.core.config import BGEM3Config
@@ -13,7 +15,7 @@ def get_bgem3_model():
         )
     return bgem3_model
 
-def get_bgem3_embedding(text_list):
+def get_bgem3_embedding(text_list:List):
     model = get_bgem3_model()
     result = model.encode_documents(text_list)
     return {
